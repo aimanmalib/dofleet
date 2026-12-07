@@ -1,4 +1,4 @@
-name: dofleet
+name: dofleet DigitalOcean droplets
 description: Short-lived DigitalOcean droplets for CI jobs and pull request previews, with an expiry timer and cost guard.
 author: Aiman Malib
 branding:

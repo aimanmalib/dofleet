@@ -155,3 +155,8 @@ the XFCE desktop. A test runs the rendered edit on a sample `xrdp.ini` and check
 "Ready" still means the setup finished, not that a desktop session works; a login check would need an RDP client on the
 machine running dofleet, which most do not have.
 
+## D19 (7 Dec 2026): the Action's Marketplace name
+GitHub Marketplace refused `name: dofleet` in action.yml: a Marketplace name cannot match an existing action, user or
+organisation, and a GitHub user called `dofleet` exists. The action is now named "dofleet DigitalOcean droplets". The name
+only labels the listing and the step in the Actions log; workflows refer to the repository (`aimanmalib/dofleet@<ref>`).
+
