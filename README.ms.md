@@ -31,7 +31,7 @@ Kod keluar 0, 7.4 minit, kira-kira $0.01.
 - **Duit.** Kos sebelum cipta, belanja setakat ini dalam `ls`, dan siling `budget_usd`: `up` ditolak bila melepasi bajet, dan reaper boleh memadam semua droplet dofleet bila penggunaan bulan ini mencapainya. Saiz GPU wajib ada pemasa.
 - **Untuk ejen AI.** `dofleet mcp` ialah pelayan MCP: Claude atau ejen lain boleh meminjam droplet, menjalankan arahan dan memulangkannya, dalam had yang anda tetapkan (`[mcp]` dalam config). Ejen tidak pernah nampak token anda.
 - **Boot pantas.** `dofleet bake` mengambil snapshot persediaan yang siap; `up --baked` boot dalam kira-kira 40 saat, bukan 2 hingga 3 minit.
-- **CI dan pratonton.** GitHub Action (`action.yml`) mencipta droplet untuk setiap kerja atau pull request dan memadamnya selepas itu.
+- **CI dan pratonton.** GitHub Action (`action.yml`) mencipta droplet untuk setiap kerja atau pull request dan memadamnya selepas itu. Ada di GitHub Marketplace sebagai [dofleet DigitalOcean droplets](https://github.com/marketplace/actions/dofleet-digitalocean-droplets).
 - **Persediaan kemas.** Ubuntu dikeraskan, Docker, desktop jauh melalui RDP, atau skrip sendiri. "Sedia" bermaksud cloud-init sudah siap.
 
 ## Pasang dan token

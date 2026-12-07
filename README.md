@@ -142,6 +142,8 @@ The agent only ever sees droplets it created itself (tagged `dofleet-mcp`); drop
 
 ## GitHub Action
 
+On GitHub Marketplace as [dofleet DigitalOcean droplets](https://github.com/marketplace/actions/dofleet-digitalocean-droplets).
+
 ```yaml
 name: preview
 on: pull_request
