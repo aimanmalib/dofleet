@@ -1,4 +1,5 @@
 import json
+import subprocess
 from importlib import resources
 
 import pytest
@@ -74,6 +75,19 @@ def test_templates_render_and_include():
         cloudinit.render("harden", {"user": "x; rm -rf /"})
     with pytest.raises(cloudinit.TemplateError):
         cloudinit.render("no-such-template")
+
+
+def test_desktop_changes_only_the_listening_port(tmp_path):
+    # Regression (found over a real RDP login, 7 Dec 2026): the port edit also hit [Xorg] port=-1, so every
+    # desktop session connected back to xrdp itself and closed at once.
+    text, _ = cloudinit.render("desktop", {"rdp_port": "13389"})
+    line = next(x for x in text.splitlines() if x.startswith("sed -i") and "xrdp.ini" in x)
+    ini = tmp_path / "xrdp.ini"
+    ini.write_text("[Globals]\nini_version=1\nport=3389\n[Logging]\nLogFile=xrdp.log\n[Xorg]\nname=Xorg\nport=-1\n"
+                   "[Xvnc]\nport=-1\n[vnc-any]\nport=ask5900\n[neutrinordp-any]\nport=ask3389\n")
+    subprocess.run(["bash", "-c", line.replace("/etc/xrdp/xrdp.ini", str(ini))], check=True)
+    ports = [x for x in ini.read_text().splitlines() if x.startswith("port=")]
+    assert ports == ["port=13389", "port=-1", "port=-1", "port=ask5900", "port=ask3389"]
 
 
 def test_own_template_file(tmp_path):

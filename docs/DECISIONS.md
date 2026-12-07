@@ -144,3 +144,14 @@ key was on the account before it ran and removes it on exit only if the step add
 (`scripts/action_key.py`, standard library only). The droplet keeps the key, so later steps can still SSH in.
 Same day: `dofleet mcp` no longer exits when there is no token (directories such as Glama start the server to list its
 tools); calls report the missing token instead, and the argument descriptions now carry the policy limits.
+
+## D18 (7 Dec 2026): the desktop preset, logged into for the first time
+D7 and D9 checked that `desktop` reached "ready" and that port 3389 answered; nobody had opened a session. The first real
+login (FreeRDP in a container, against a fresh droplet) accepted the password and closed the session within two seconds.
+xrdp's log showed why: the session module connected to port 3389, xrdp's own port, instead of the Xorg session. The setup's
+`sed` set every `port=` line in `xrdp.ini` to the RDP port, and `[Xorg]` needs `-1` (the session manager picks the port). The
+edit is now limited to the `[Globals]` section; with the default file restored and that edit applied, the same login showed
+the XFCE desktop. A test runs the rendered edit on a sample `xrdp.ini` and checks that only the listening port changed.
+"Ready" still means the setup finished, not that a desktop session works; a login check would need an RDP client on the
+machine running dofleet, which most do not have.
+

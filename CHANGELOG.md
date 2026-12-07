@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3 (7 Dec 2026)
+
+- The `desktop` preset now opens a working desktop. Its setup changed every `port=` line in `/etc/xrdp/xrdp.ini`, including
+  the session sections, so each RDP login connected back to xrdp itself and closed at once (the password was accepted, then
+  the window shut). Only the listening port in `[Globals]` changes now. Found and checked with a real RDP login; a test covers it.
+  Droplets made with 0.1.2 or earlier: `sudo apt-get install --reinstall -o Dpkg::Options::=--force-confmiss xrdp` after moving
+  `/etc/xrdp/xrdp.ini` aside, then `sudo systemctl restart xrdp`, or create a new one.
+
 ## 0.1.2 (23 Nov 2026)
 
 Documentation only; no code changes.
