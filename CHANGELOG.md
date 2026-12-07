@@ -2,8 +2,8 @@
 
 ## 0.1.4 (7 Dec 2026)
 
-- The GitHub Action is listed on GitHub Marketplace as "dofleet DigitalOcean droplets". Marketplace names must not match any
-  GitHub account, and `dofleet` is taken by another one. Workflows keep `uses: aimanmalib/dofleet@<ref>`; nothing else changed.
+- The GitHub Action is now named "dofleet DigitalOcean droplets" so it can be listed on GitHub Marketplace. Marketplace names
+  must not match any GitHub account, and `dofleet` is taken by another one. Workflows keep `uses: aimanmalib/dofleet@<ref>`; nothing else changed.
 
 ## 0.1.3 (7 Dec 2026)
 
